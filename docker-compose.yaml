@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  postgres_db:
+    image: my-postgres:latest
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydatabase
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - app-network
+
+  backend:
+    image: flask-backend:latest   # Replace with your backend image name
+    container_name: backend
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://myuser:mypassword@postgres_db:5432/mydatabase
+      # Add any other backend environment variables here
+    depends_on:
+      - postgres_db
+    ports:
+      - "5000:5000"  # Assuming your backend runs on port 5000
+    networks:
+      - app-network
+
+  frontend:
+    image: react-frontend:latest  # Replace with your frontend image name
+    container_name: frontend
+    restart: always
+    environment:
+      REACT_APP_API_URL: http://localhost:5000/api/texts
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"  # Frontend accessible at http://localhost:3000
+    networks:
+      - app-network
+
+volumes:
+  postgres_data:
+
+networks:
+  app-network:
+    driver: bridge

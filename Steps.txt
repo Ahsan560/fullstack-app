@@ -1,0 +1,27 @@
+OPTION # 1:
+
+Build Images from dockerfile with the same commands used in the dockerfile lab
+
+Open CMD where your Docker Compose is located and run the following command. 
+docker-compose up 
+
+now browse the frontend app and test the app
+
+
+
+OPTION # 2:
+
+If you don't build images before than make sure you update your docker compose file with the following changes and then run docker-compose up
+
+Services
+  postgres_db:
+    build: ./DB
+  backend
+    build: ./Backend
+  frontend:
+    build: ./Frontend
+
+We are giving dockerfile paths instead of images. this way when you run docker compose it will create images from dockerfile and then 
+will run the container from that image. 
+we just only need to change build line in the docker compose file; everything else remains same. 
+

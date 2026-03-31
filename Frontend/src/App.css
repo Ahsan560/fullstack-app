@@ -1,0 +1,141 @@
+.App {
+  text-align: center;
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+  color: white;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+.deployment-info {
+  color: #61dafb;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.input-section {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+
+.text-input {
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  border: 2px solid #61dafb;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+  background-color: #1e2127;
+  color: white;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: #21a1f1;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #61dafb;
+  color: #282c34;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #21a1f1;
+}
+
+.btn-secondary {
+  background-color: #4caf50;
+  color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #45a049;
+}
+
+.error-message {
+  background-color: #f44336;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  max-width: 600px;
+}
+
+.texts-container {
+  width: 100%;
+  max-width: 800px;
+}
+
+.texts-container h2 {
+  margin-bottom: 20px;
+}
+
+.no-data {
+  color: #888;
+  font-style: italic;
+}
+
+.texts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.text-item {
+  background-color: #1e2127;
+  border: 1px solid #61dafb;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 10px;
+  text-align: left;
+  transition: transform 0.2s;
+}
+
+.text-item:hover {
+  transform: translateY(-2px);
+  border-color: #21a1f1;
+}
+
+.text-content {
+  font-size: 16px;
+  margin-bottom: 8px;
+  word-wrap: break-word;
+}
+
+.text-meta {
+  font-size: 12px;
+  color: #888;
+}
